@@ -33,13 +33,13 @@ export const projects: Project[] = [
         type: 'embed',
         src: 'https://www.instagram.com/p/C7Bxr2Cr5Ew/',
         alt: 'Red Threshold game environment',
-        caption: 'red threshold game environment',
+        caption: 'Red Threshold game environment',
       },
       {
         type: 'embed',
         src: 'https://www.instagram.com/p/C3MzIGGLtWV/',
         alt: 'Red Threshold game environment',
-        caption: 'red threshold game environment',
+        caption: 'Red Threshold game environment',
       },
     ],
     featured: true,
@@ -164,6 +164,13 @@ export const projects: Project[] = [
     featuredOrder: 3,
     sortOrder: 3,
     coverStyle: 'dark',
+    externalLinks: [
+      {
+        label: 'View on GitHub',
+        url: 'https://github.com/HaidarAllamsyah/AR-VR',
+        type: 'github',
+      },
+    ],
   },
   {
     id: 'galaxy-mall-treasure-hunt',
@@ -212,6 +219,13 @@ export const projects: Project[] = [
     featuredOrder: 5,
     sortOrder: 4,
     coverStyle: 'dark',
+    externalLinks: [
+      {
+        label: 'View on GitHub',
+        url: 'https://github.com/HaidarAllamsyah/Treasure-Hunt-Web-Admin',
+        type: 'github',
+      },
+    ],
   },
   {
     id: 'antigravity-marketplace',
@@ -257,6 +271,13 @@ export const projects: Project[] = [
     featured: false,
     sortOrder: 5,
     coverStyle: 'lime',
+    externalLinks: [
+      {
+        label: 'View on GitHub',
+        url: 'https://github.com/HaidarAllamsyah/Marketplace-3D',
+        type: 'github',
+      },
+    ],
   },
   {
     id: 'gotcha',
@@ -319,6 +340,13 @@ export const projects: Project[] = [
     featured: false,
     sortOrder: 6,
     coverStyle: 'dark',
+    externalLinks: [
+      {
+        label: 'View on GitHub',
+        url: 'https://github.com/HaidarAllamsyah/Flutter-Gotcha',
+        type: 'github',
+      },
+    ],
   },
   {
     id: 'nasihat-mau-di-pos-ronda',

@@ -45,9 +45,9 @@ I'm interested in 3D modeling, animation, game development, interactive web, and
 
   // ── Social Links ─────────────────────────────────────────────────────────────
   social: {
-    github: '',
+    github: 'https://github.com/HaidarAllamsyah',
     linkedin: '',
-    instagram: '@haidarallamsyah_',                       // Optional
+    instagram: 'https://instagram.com/haidarallamsyah_', // Optional
     behance: '',                                        // Optional
     artstation: '',                                     // Optional
   },
@@ -56,11 +56,11 @@ I'm interested in 3D modeling, animation, game development, interactive web, and
   cvPath: '',
 
   // ── Site Meta ────────────────────────────────────────────────────────────────
-  siteUrl: '',
+  siteUrl: 'https://haidarallamsyah.github.io/Portfolio/',
   siteTitle: 'Haidar Allamsyah — 3D Artist / 3D Generalist',
   siteDescription:
     'Portfolio of Haidar Allamsyah — Multimedia Engineering student exploring 3D art and immersive digital experiences.',
-  ogImage: '',
+  ogImage: 'https://haidarallamsyah.github.io/Portfolio/images/projects/lho-awas/THUMBNAIL.jpg',
 
   // ── Navigation Links ─────────────────────────────────────────────────────────
   navLinks: [
