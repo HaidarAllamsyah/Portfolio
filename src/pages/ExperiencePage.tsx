@@ -1,114 +1,70 @@
-import { useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowDownRight, CalendarDays, ChevronDown, Sparkles } from 'lucide-react';
 import { PageContainer } from '../components/layout/PageContainer';
-import { Container } from '../components/ui/Container';
 import { experiences } from '../data/experience';
 
 export default function ExperiencePage() {
-  const [expandedId, setExpandedId] = useState<string | null>(experiences[0]?.id ?? null);
-  const reduceMotion = useReducedMotion();
-
   return (
-    <PageContainer className="experience-theme">
-      <section className="experience-section">
-        <Container>
-          <div className="experience-intro">
-            <p className="experience-eyebrow"><span aria-hidden="true" /> Background / 01—04</p>
-            <h1 className="experience-title">Experience<span>.</span></h1>
-            <p className="experience-lede">
-              Leadership, media production, and event work shaped by creative collaboration.
-            </p>
-          </div>
+    <PageContainer>
+      <section className="editorial-container py-14 lg:py-20">
+        <header className="max-w-2xl">
+          <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#94B49F]">Timeline</p>
+          <h1 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-[#ECEEE9]">
+            Experience
+          </h1>
+          <p className="mt-3 text-sm leading-relaxed text-[#929990]">
+            Leadership roles, campus organizations, and field production work.
+          </p>
+        </header>
 
-          <ol className="experience-list">
-            {experiences.map((experience, index) => {
-              const isExpanded = expandedId === experience.id;
-              const panelId = `experience-details-${experience.id}`;
-              const period = experience.current
-                ? `${experience.startDate} – Present`
-                : experience.endDate
-                  ? `${experience.startDate} – ${experience.endDate}`
-                  : experience.startDate;
+        <ol className="group/list mt-12 space-y-4 border-t border-[#2A2F2A] pt-8">
+          {experiences.map((exp) => {
+            const dateRange = exp.endDate
+              ? `${exp.startDate} — ${exp.endDate}`
+              : exp.startDate;
+            return (
+              <li
+                key={exp.id}
+                className="rounded-lg border border-transparent p-5 -mx-5 transition-all duration-300 hover:border-[#2A2F2A] hover:bg-[#1D201D] lg:hover:!opacity-100 lg:group-hover/list:opacity-60"
+              >
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8">
+                  <div className="md:col-span-3 font-mono text-xs uppercase tracking-wider text-[#929990] pt-1">
+                    {dateRange}
+                  </div>
+                  <div className="md:col-span-9 space-y-3">
+                    <div>
+                      <h2 className="text-base font-semibold text-[#ECEEE9]">{exp.position}</h2>
+                      <p className="text-sm text-[#94B49F]">{exp.organization}</p>
+                    </div>
+                    <p className="text-sm leading-relaxed text-[#929990]">{exp.description}</p>
 
-              return (
-                <motion.li
-                  key={experience.id}
-                  className={`experience-item${index === 0 ? ' experience-item-featured' : ''}`}
-                  initial={reduceMotion ? false : { opacity: 0, y: 22 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-60px' }}
-                  transition={{ duration: reduceMotion ? 0.01 : 0.45, delay: index * 0.06 }}
-                >
-                  <span className="experience-index" aria-hidden="true">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <article className="experience-card">
-                    <button
-                      type="button"
-                      className="experience-toggle"
-                      aria-expanded={isExpanded}
-                      aria-controls={panelId}
-                      onClick={() => setExpandedId(isExpanded ? null : experience.id)}
-                    >
-                      <span className="experience-card-main">
-                        <span className="experience-period">
-                          <CalendarDays size={14} aria-hidden="true" />
-                          {period}
-                        </span>
-                        <span className="experience-position">{experience.position}</span>
-                        <span className="experience-organization">{experience.organization}</span>
-                        {experience.description && (
-                          <span className="experience-summary">{experience.description}</span>
-                        )}
-                      </span>
-                      <span className={`experience-expand-icon${isExpanded ? ' is-expanded' : ''}`}>
-                        <ChevronDown size={18} aria-hidden="true" />
-                      </span>
-                    </button>
+                    {exp.responsibilities && exp.responsibilities.length > 0 && (
+                      <ul className="space-y-1.5 text-sm text-[#ECEEE9]/80">
+                        {exp.responsibilities.map((item, idx) => (
+                          <li key={idx} className="flex gap-2.5">
+                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#94B49F]/70" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
 
-                    <AnimatePresence initial={false}>
-                      {isExpanded && (
-                        <motion.div
-                          id={panelId}
-                          className="experience-details"
-                          initial={reduceMotion ? false : { height: 0, opacity: 0 }}
-                          animate={{ height: 'auto', opacity: 1 }}
-                          exit={reduceMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
-                          transition={{ duration: reduceMotion ? 0.01 : 0.3, ease: [0.22, 1, 0.36, 1] }}
-                        >
-                          <div className="experience-details-inner">
-                            {experience.responsibilities && experience.responsibilities.length > 0 && (
-                              <ul className="experience-responsibilities">
-                                {experience.responsibilities.map((responsibility) => (
-                                  <li key={responsibility}>{responsibility}</li>
-                                ))}
-                              </ul>
-                            )}
-                            {experience.tags && experience.tags.length > 0 && (
-                              <div className="experience-tags" aria-label="Experience highlights">
-                                <span className="experience-tags-label">
-                                  <Sparkles size={13} aria-hidden="true" />
-                                  Focus
-                                </span>
-                                {experience.tags.map((tag) => (
-                                  <span className="experience-tag" key={tag}>{tag}</span>
-                                ))}
-                              </div>
-                            )}
-                            <span className="experience-detail-mark" aria-hidden="true">
-                              <ArrowDownRight size={17} />
-                            </span>
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </article>
-                </motion.li>
-              );
-            })}
-          </ol>
-        </Container>
+                    {exp.tags && exp.tags.length > 0 && (
+                      <ul className="flex flex-wrap gap-1.5 pt-1">
+                        {exp.tags.map((tag) => (
+                          <li
+                            key={tag}
+                            className="rounded bg-[#94B49F]/10 px-2 py-0.5 font-mono text-[11px] text-[#94B49F]"
+                          >
+                            {tag}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
       </section>
     </PageContainer>
   );

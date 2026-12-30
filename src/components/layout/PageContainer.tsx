@@ -1,24 +1,24 @@
-import React from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 
 interface PageContainerProps {
-  children: React.ReactNode;
+  children: ReactNode;
   className?: string;
-  style?: React.CSSProperties;
+  style?: CSSProperties;
 }
 
 /**
- * Wraps every page with the navbar and footer.
- * Ensures consistent layout across all routes.
+ * Wraps secondary routes with a quiet top bar and minimal footer.
  */
 export function PageContainer({ children, className, style }: PageContainerProps) {
   return (
-    <div className={`site-light-theme relative flex min-h-screen min-h-[100svh] flex-col ${className ?? ''}`} style={style}>
+    <div
+      className={`flex min-h-screen min-h-[100svh] flex-col bg-[#141614] text-[#ECEEE9] ${className ?? ''}`}
+      style={style}
+    >
       <Navbar />
-      <main className="relative z-10 flex-1 pt-16 md:pt-[4.5rem]">
-        {children}
-      </main>
+      <main className="flex-1">{children}</main>
       <Footer />
     </div>
   );

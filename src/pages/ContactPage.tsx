@@ -1,24 +1,32 @@
 import { useState, type FormEvent } from 'react';
-import { motion } from 'framer-motion';
-import { ArrowUpRight, Github, Instagram, Linkedin, Mail } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Github, Instagram, Linkedin, Mail } from 'lucide-react';
 import { PageContainer } from '../components/layout/PageContainer';
-import { Container } from '../components/ui/Container';
-import { GlassCard } from '../components/ui/GlassCard';
-import { SectionHeading } from '../components/ui/SectionHeading';
 import { siteConfig } from '../config/site';
 
 const socialLinks = [
-  { label: 'LinkedIn', href: siteConfig.social.linkedin, icon: Linkedin },
   { label: 'GitHub', href: siteConfig.social.github, icon: Github },
+  { label: 'LinkedIn', href: siteConfig.social.linkedin, icon: Linkedin },
   { label: 'Instagram', href: siteConfig.social.instagram, icon: Instagram },
   { label: 'Behance', href: siteConfig.social.behance, icon: ArrowUpRight },
   { label: 'ArtStation', href: siteConfig.social.artstation, icon: ArrowUpRight },
-].filter((link) => link.href);
+].filter((link) => Boolean(link.href));
 
 export default function ContactPage() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    if (!siteConfig.email) return;
+    try {
+      await navigator.clipboard.writeText(siteConfig.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${siteConfig.email}`;
+    }
+  };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -31,124 +39,136 @@ export default function ContactPage() {
 
   return (
     <PageContainer>
-      <section className="relative overflow-hidden py-24 md:py-32">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-48 top-0 h-[34rem] w-[34rem] rounded-full opacity-10"
-          style={{ background: 'radial-gradient(circle, #a8ff3e 0%, transparent 70%)' }}
-        />
-        <Container className="relative">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <SectionHeading
-              eyebrow="Say hello"
-              title="Let's make"
-              titleAccent="something."
-              subtitle="For project conversations, collaborations, or professional opportunities, send a note."
-            />
-          </motion.div>
+      <section className="editorial-container py-14 lg:py-20">
+        <header className="max-w-2xl">
+          <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#94B49F]">Contact</p>
+          <h1 className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-[#ECEEE9]">
+            Get in Touch
+          </h1>
+          <p className="mt-3 text-sm leading-relaxed text-[#929990]">
+            For project collaborations, internships, or inquiries, feel free to send an email or connect below.
+          </p>
+        </header>
 
-          <div className="mt-12 grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
-            <GlassCard className="h-fit p-6 md:p-8">
-              <h2 className="text-lg font-semibold text-white">Contact details</h2>
-              <p className="mt-3 leading-relaxed text-white/50">
-                Reach out by email or connect through a professional profile.
-              </p>
-
-              {siteConfig.email ? (
-                <a
-                  href={`mailto:${siteConfig.email}`}
-                  className="mt-6 inline-flex items-center gap-3 text-sm font-medium text-[#a8ff3e] transition-colors hover:text-white"
-                >
-                  <Mail size={17} aria-hidden="true" />
-                  {siteConfig.email}
-                </a>
-              ) : (
-                <p className="mt-6 text-sm text-white/40">
-                  Add an email address in <code className="text-white/60">src/config/site.ts</code> to enable direct contact.
-                </p>
+        <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Direct contact card */}
+          <div className="lg:col-span-5 rounded-lg border border-[#2A2F2A] bg-[#1D201D]/50 p-6 space-y-6">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-wider text-[#929990]">Email</p>
+              {siteConfig.email && (
+                <div className="mt-2 flex flex-wrap items-center gap-3">
+                  <a
+                    href={`mailto:${siteConfig.email}`}
+                    className="inline-flex items-center gap-2 text-sm font-medium text-[#ECEEE9] hover:text-[#94B49F] transition-colors duration-250"
+                  >
+                    <Mail size={15} className="text-[#94B49F]" />
+                    <span>{siteConfig.email}</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="inline-flex items-center gap-1 rounded border border-[#2A2F2A] bg-[#141614] px-2.5 py-1 font-mono text-xs text-[#929990] hover:border-[#94B49F]/50 hover:text-[#94B49F] transition-colors duration-250"
+                    aria-label="Copy email address"
+                  >
+                    {copied ? <Check size={12} className="text-[#94B49F]" /> : <Copy size={12} />}
+                    <span>{copied ? 'Copied' : 'Copy'}</span>
+                  </button>
+                </div>
               )}
+            </div>
 
-              {socialLinks.length > 0 && (
-                <div className="mt-8 flex flex-wrap gap-3 border-t border-white/[0.08] pt-6">
+            {socialLinks.length > 0 && (
+              <div className="border-t border-[#2A2F2A] pt-5">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-[#929990] mb-3">
+                  Profiles
+                </p>
+                <div className="flex flex-wrap gap-2.5">
                   {socialLinks.map(({ label, href, icon: Icon }) => (
                     <a
                       key={label}
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-lg border border-white/[0.08] px-3 py-2 text-sm text-white/60 transition-colors hover:border-[#a8ff3e]/30 hover:text-[#a8ff3e]"
+                      className="inline-flex items-center gap-2 rounded-md border border-[#2A2F2A] bg-[#141614] px-3 py-2 text-sm text-[#ECEEE9]/85 hover:border-[#94B49F]/50 hover:text-[#94B49F] transition-colors duration-250"
                     >
                       <Icon size={15} aria-hidden="true" />
-                      {label}
+                      <span>{label}</span>
                     </a>
                   ))}
                 </div>
-              )}
-            </GlassCard>
-
-            <GlassCard className="p-6 md:p-8">
-              <h2 className="text-lg font-semibold text-white">Write a message</h2>
-              <p className="mt-2 text-sm leading-relaxed text-white/40">
-                Submitting opens your email app with the message filled in. This website does not send or store messages.
-              </p>
-              <form className="mt-6 flex flex-col gap-5" onSubmit={handleSubmit}>
-                <div className="grid gap-5 sm:grid-cols-2">
-                  <label className="flex flex-col gap-2 text-sm text-white/60">
-                    Your name
-                    <input
-                      autoComplete="name"
-                      required
-                      value={name}
-                      onChange={(event) => setName(event.target.value)}
-                      className="rounded-xl border border-white/[0.1] bg-black/20 px-4 py-3 text-white placeholder:text-white/25 focus:border-[#a8ff3e]/50 focus:outline-none"
-                      placeholder="Name"
-                    />
-                  </label>
-                  <label className="flex flex-col gap-2 text-sm text-white/60">
-                    Your email
-                    <input
-                      autoComplete="email"
-                      type="email"
-                      required
-                      value={email}
-                      onChange={(event) => setEmail(event.target.value)}
-                      className="rounded-xl border border-white/[0.1] bg-black/20 px-4 py-3 text-white placeholder:text-white/25 focus:border-[#a8ff3e]/50 focus:outline-none"
-                      placeholder="you@example.com"
-                    />
-                  </label>
-                </div>
-                <label className="flex flex-col gap-2 text-sm text-white/60">
-                  Message
-                  <textarea
-                    required
-                    rows={5}
-                    value={message}
-                    onChange={(event) => setMessage(event.target.value)}
-                    className="resize-y rounded-xl border border-white/[0.1] bg-black/20 px-4 py-3 text-white placeholder:text-white/25 focus:border-[#a8ff3e]/50 focus:outline-none"
-                    placeholder="Tell me a little about what you have in mind..."
-                  />
-                </label>
-                <button
-                  type="submit"
-                  disabled={!siteConfig.email}
-                  className="inline-flex w-fit items-center gap-2 rounded-xl bg-[#a8ff3e] px-5 py-3 text-sm font-semibold text-black transition-colors hover:bg-[#c4ff6e] disabled:cursor-not-allowed disabled:bg-[#dfe8cf] disabled:text-[#62665b] disabled:opacity-100"
-                >
-                  Open email app
-                  <ArrowUpRight size={16} aria-hidden="true" />
-                </button>
-                {!siteConfig.email && (
-                  <p className="text-xs text-white/35">
-                    The form is unavailable until an email address is added to the site configuration.
-                  </p>
-                )}
-              </form>
-            </GlassCard>
+              </div>
+            )}
           </div>
-        </Container>
+
+          {/* Mailto form */}
+          <form
+            onSubmit={handleSubmit}
+            className="lg:col-span-7 rounded-lg border border-[#2A2F2A] p-6 space-y-5"
+          >
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label
+                  htmlFor="contact-name"
+                  className="block font-mono text-xs text-[#929990] mb-1.5"
+                >
+                  Name
+                </label>
+                <input
+                  id="contact-name"
+                  type="text"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Your name"
+                  className="w-full rounded-md border border-[#2A2F2A] bg-[#1D201D] px-3.5 py-2.5 text-sm text-[#ECEEE9] placeholder:text-[#929990]/60 focus:border-[#94B49F] focus:outline-none"
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="contact-email"
+                  className="block font-mono text-xs text-[#929990] mb-1.5"
+                >
+                  Email
+                </label>
+                <input
+                  id="contact-email"
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@example.com"
+                  className="w-full rounded-md border border-[#2A2F2A] bg-[#1D201D] px-3.5 py-2.5 text-sm text-[#ECEEE9] placeholder:text-[#929990]/60 focus:border-[#94B49F] focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label
+                htmlFor="contact-message"
+                className="block font-mono text-xs text-[#929990] mb-1.5"
+              >
+                Message
+              </label>
+              <textarea
+                id="contact-message"
+                rows={5}
+                required
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                placeholder="Tell me about your project or inquiry…"
+                className="w-full rounded-md border border-[#2A2F2A] bg-[#1D201D] px-3.5 py-2.5 text-sm text-[#ECEEE9] placeholder:text-[#929990]/60 focus:border-[#94B49F] focus:outline-none"
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="inline-flex items-center gap-2 rounded-md border border-[#94B49F] bg-[#94B49F]/15 px-5 py-2.5 text-sm font-medium text-[#ECEEE9] hover:bg-[#94B49F]/25 hover:text-[#94B49F] transition-colors duration-250"
+            >
+              <span>Open Email Draft</span>
+              <ArrowUpRight size={15} />
+            </button>
+          </form>
+        </div>
       </section>
     </PageContainer>
   );

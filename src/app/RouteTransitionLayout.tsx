@@ -1,7 +1,8 @@
 import { useEffect } from 'react';
-import { useLocation, useOutlet, ScrollRestoration } from 'react-router-dom';
-import { motion, useReducedMotion } from 'framer-motion';
+import { useLocation, useOutlet } from 'react-router-dom';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { getProjectBySlug } from '../data/projects';
+import { pageTransition } from '../utils/motion';
 
 export function RouteTransitionLayout() {
   const location = useLocation();
@@ -27,17 +28,29 @@ export function RouteTransitionLayout() {
         : titles[location.pathname] ?? 'Page Not Found — Haidar Allamsyah';
   }, [location.pathname]);
 
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: reduceMotion ? 'auto' : 'smooth',
+    });
+  }, [location.pathname, reduceMotion]);
+
+  const anim = pageTransition(reduceMotion);
+
   return (
-    <>
-      <ScrollRestoration />
-      <motion.div
-        key={location.pathname}
-        initial={reduceMotion ? false : { opacity: 0, y: 12, filter: 'blur(4px)' }}
-        animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-        transition={{ duration: reduceMotion ? 0.12 : 0.28, ease: [0.22, 1, 0.36, 1] }}
-      >
-        {outlet}
-      </motion.div>
-    </>
+    <div className="min-h-screen bg-[#141614] text-[#ECEEE9]">
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={location.pathname}
+          initial={anim.initial}
+          animate={anim.animate}
+          exit={anim.exit}
+          transition={anim.transition}
+        >
+          {outlet}
+        </motion.div>
+      </AnimatePresence>
+    </div>
   );
 }
